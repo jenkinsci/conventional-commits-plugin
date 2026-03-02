@@ -3,6 +3,7 @@ package io.jenkins.plugins.conventionalcommits.utils;
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
+import io.jenkins.plugins.conventionalcommits.utils.VersionFileProjectType;
 
 /** Factory class to support multiple project types. */
 public class ProjectTypeFactory {
@@ -18,6 +19,7 @@ public class ProjectTypeFactory {
     projectTypeMap.put("helm", new HelmProjectType());
     projectTypeMap.put("go", new GoProjectType());
     projectTypeMap.put("php", new PhpProjectType());
+            projectTypeMap.put("version", new VersionFileProjectType());
   }
 
   /**
