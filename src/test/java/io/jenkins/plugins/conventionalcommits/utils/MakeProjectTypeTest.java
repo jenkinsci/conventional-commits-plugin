@@ -4,6 +4,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.core.StringContains.containsString;
 
+
 import com.github.zafarkhaja.semver.Version;
 import io.jenkins.plugins.conventionalcommits.process.ProcessHelper;
 import java.io.File;
@@ -136,5 +137,18 @@ public class MakeProjectTypeTest {
 		makeProjectType.writeVersion(makeProjectDir, Version.valueOf("1.1.0"), null);
 
 		// Then : IOException is thrown
+	}
+	@Test
+	public void shouldKeepMakefileWhenVersionIsMissing() throws Exception {
+		File dir = rootFolder.newFolder("NoVersionProject");
+		createMakefiles(dir, makefileWithoutVersionContent);
+
+		try {
+			new MakeProjectType().writeVersion(dir, Version.valueOf("1.1.0"), mockProcessHelper);
+		} catch (IOException expected) {
+
+		}
+
+		assertThat(new File(dir, "Makefile").exists(), equalTo(true));
 	}
 }
