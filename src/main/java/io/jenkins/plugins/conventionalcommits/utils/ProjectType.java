@@ -71,7 +71,7 @@ abstract class ProjectType {
         Files.move(Paths.get(buildTempPath), Paths.get(buildPath),
                 StandardCopyOption.REPLACE_EXISTING);
       } else {
-        Files.deleteIfExists(Paths.get(buildPath));
+        Files.deleteIfExists(Paths.get(buildTempPath));
       }
     }
     return isVersionTag;
