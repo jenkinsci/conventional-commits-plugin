@@ -18,6 +18,7 @@ public class ProjectTypeFactory {
     projectTypeMap.put("helm", new HelmProjectType());
     projectTypeMap.put("go", new GoProjectType());
     projectTypeMap.put("php", new PhpProjectType());
+    projectTypeMap.put("scala", new ScalaProjectType());
   }
 
   /**

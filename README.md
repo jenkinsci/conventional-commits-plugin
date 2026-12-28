@@ -143,8 +143,14 @@ The supported configurations files :
  - package.json (NPM) : need the Npm CLI in the path,
  - chart.yaml (Helm),
  - build.gradle / gradle.properties (Gradle),
+ - build.properties or project/build.properties (Scala projects with build.sbt),
  - setup.py / setup.cfg / pyproject.toml (Python),
  - go.mod (GoLang).
+
+For Scala, put the project version on its own line, for example `version=1.2.3`.
+The plugin checks the root file first, then `project/build.properties`.
+Only the `version` property is updated when `writeVersion` is enabled.
+The `sbt.version` property selects the build tool and is left unchanged.
 
 Example of use :
 With a project with a package.json as follows :
