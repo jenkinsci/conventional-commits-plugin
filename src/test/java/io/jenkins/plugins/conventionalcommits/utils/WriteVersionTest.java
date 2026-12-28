@@ -6,6 +6,7 @@ import io.jenkins.plugins.conventionalcommits.process.ProcessHelper;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -34,14 +35,24 @@ public class WriteVersionTest {
 
   @Mock private Handler mockedHandler;
 
+  // LogManager may collect a named logger between setup and the first call to LogUtils.
+  private final Logger logger = Logger.getLogger(ConventionalCommits.class.getName());
+  private Level previousLevel;
+
   @Captor private ArgumentCaptor<LogRecord> logRecordCaptor;
   @Captor private ArgumentCaptor<ArrayList<String>> captor;
 
   @Before
   public void setup() {
-    final Logger logger = Logger.getLogger(ConventionalCommits.class.getName());
+    previousLevel = logger.getLevel();
     logger.addHandler(mockedHandler);
     logger.setLevel(Level.FINE);
+  }
+
+  @After
+  public void tearDown() {
+    logger.removeHandler(mockedHandler);
+    logger.setLevel(previousLevel);
   }
 
   @Test
