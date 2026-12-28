@@ -66,7 +66,11 @@ public class ScalaProjectType extends ProjectType {
     MatchResult version = findVersion(content);
     String updated = content.substring(0, version.start(1)) + nextVersion
         + content.substring(version.end(1));
-    Path temp = Files.createTempFile(file.toAbsolutePath().getParent(), "build", ".tmp");
+    Path parent = file.toAbsolutePath().getParent();
+    if (parent == null) {
+      throw new IOException("Cannot determine the parent directory of " + file);
+    }
+    Path temp = Files.createTempFile(parent, "build", ".tmp");
     try {
       Files.write(temp, updated.getBytes(StandardCharsets.UTF_8));
       Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING);
